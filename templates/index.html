@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tumour classifier</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Tumour classifier</h1>
+    <p>Classifies a breast tumour sample as benign or malignant with logistic regression.</p>
+  </header>
+  <main>
+    <form method="post">
+      {% for name, label, example in fields %}
+        <label for="{{ name }}">{{ label }}</label>
+        <input type="number" step="any" min="0" max="10000" required
+               id="{{ name }}" name="{{ name }}"
+               value="{{ request.form.get(name, example) }}">
+      {% endfor %}
+      <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}<p class="result" role="status">{{ result }}</p>{% endif %}
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    <p class="note">{{ metric }}. A learning project, not for real decisions.</p>
+  </main>
+</body>
+</html>
